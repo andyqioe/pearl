@@ -1,0 +1,39 @@
+<!-- @dsCard height=340 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pearl liquid glass</title>
+<style>
+  /* The cover shows the real film and the real glass. The film stands still. */
+  .cover { height: 340px; overflow: hidden; }
+  .cover_words { position: absolute; left: var(--space_6); bottom: var(--space_6); }
+  .cover_words h1 { margin: 0; font-size: 80px; }
+  .cover_words p { margin: var(--space_5) 0 0; font-size: 14px; }
+  .block { position: absolute; border-radius: 999px; }
+  .block_card { left: 520px; top: 44px; width: 236px; height: 252px; border-radius: var(--radius_card); }
+  .block_gold { left: 552px; top: 216px; width: 172px; height: 48px; }
+  /* Clear drops with a wide edge show how the glass bends the film. */
+  .drop { --lg-glass: rgb(255 255 255 / 0.08); --lg-blur: 0.5px; --lg-glass-bend: 2.4; --lg-glass-depth: 0.6; }
+  .drop_large { left: 792px; top: 146px; width: 132px; height: 132px; }
+  .drop_middle { left: 738px; top: 62px; width: 88px; height: 88px; }
+  .drop_small { left: 880px; top: 76px; width: 52px; height: 52px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const { Button, Film, Glass } = Pearl;
+  const create = React.createElement;
+  const drops = ["large", "middle", "small"].map((size) => create(Glass, { key: size, className: `block drop drop_${size}` }));
+  const words = create("div", { key: "words", className: "cover_words pearl_veil" },
+    create("h1", { className: "text_display" }, "Pearl", create("br"), "liquid glass"),
+    create("p", null, "Glisse components on a film of soap water, with one warm light."));
+  const blocks = create("div", { key: "blocks", "aria-hidden": true, inert: "" },
+    create(Glass, { className: "block block_card" }),
+    create(Button, { variant: "filled", className: "block block_gold" }),
+    drops);
+  ReactDOM.createRoot(document.getElementById("root")).render(create(Film, { className: "cover", flow: 0, bubbles: 0.8 }, words, blocks));
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+/* Layout of the showcase page. All colors, sizes and glass come from Pearl. */
+
+:root {
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+html {
+  scroll-padding-top: 88px;
+  background: var(--film_teal);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.film a:not([class]) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.film a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+
+.band,
+.bar {
+  box-sizing: border-box;
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* The space above a title is part of the section, so a link does not need the full scroll-padding. */
+.band {
+  padding-top: var(--space_8);
+  scroll-margin-top: -72px;
+}
+
+/* The page before its script runs. */
+.wait {
+  width: min(560px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding-top: 18vh;
+}
+
+.band_words {
+  display: grid;
+  gap: var(--space_3);
+  max-width: 62ch;
+  margin-bottom: var(--space_6);
+}
+
+.band_words p {
+  font-size: 17px;
+}
+
+:is(.band, .band_words, .hero_words, .entry, .entry header, .group) > :is(p, h1, h2, h3, h4) {
+  margin: 0;
+}
+
+/* Long words must not make a phone page wider. */
+.band :is(p, dd, h2, h3, h4) {
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* A title at the start, and one thing at the end. */
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+}
+
+.split > :is(h2, h3) {
+  margin: 0;
+}
+
+/* ---- bar ---- */
+
+.bar {
+  position: sticky;
+  z-index: 25;
+  top: var(--space_3);
+  padding-top: var(--space_3);
+}
+
+/* ---- first screen ---- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  align-items: center;
+  gap: var(--space_7);
+  min-height: min(820px, 100vh - 76px);
+  padding-top: var(--space_6);
+}
+
+.hero_words {
+  display: grid;
+  gap: var(--space_5);
+  max-width: 34rem;
+}
+
+.hero .text_display {
+  margin-left: -0.05em;
+  font-size: clamp(76px, 13vw, 172px);
+}
+
+.lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---- four jobs ---- */
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space_5);
+}
+
+/* The text row takes the extra height, so the controls of two cards are on one line. */
+.jobs .pearl_card {
+  grid-template-rows: auto 1fr;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space_2);
+  min-height: 32px;
+}
+
+/* ---- components ---- */
+
+.group {
+  display: grid;
+  gap: var(--space_5);
+}
+
+.group > h3 {
+  justify-self: start;
+}
+
+.group + .group {
+  margin-top: var(--space_7);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space_6) var(--space_5);
+  align-items: start;
+}
+
+.entry {
+  display: grid;
+  gap: var(--space_2);
+  min-width: 0;
+}
+
+.entry header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+}
+
+.entry_name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.entry_stage {
+  min-width: 0;
+  padding-top: var(--space_2);
+}
+
+.code_modal {
+  --lg-modal-width: 760px;
+}
+
+.code {
+  overflow-x: auto;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ---- lens ---- */
+
+.lens {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: var(--space_5);
+}
+
+/* The sliders set the other tokens here (see lens.tsx). */
+.drops .lg-glass {
+  --lg-glass: color-mix(in srgb, var(--film_veil) var(--veil), transparent);
+}
+
+.drops {
+  position: relative;
+  min-height: 460px;
+}
+
+.drop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 560;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drop:active {
+  cursor: grabbing;
+}
+
+.drop:focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+
+.drop_large {
+  top: 12%;
+  left: 24%;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+}
+
+.drop_pill {
+  top: 66%;
+  left: 42%;
+  width: 220px;
+  height: 84px;
+  border-radius: 42px;
+}
+
+.drop_small {
+  top: 20%;
+  left: 66%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+/* ---- engine ---- */
+
+.engine {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space_5);
+}
+
+.engine_steps {
+  grid-column: 1 / -1;
+}
+
+.engine_steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space_4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engine_steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space_1);
+}
+
+.engine_steps img {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space_2);
+  border-radius: 14px;
+}
+
+.by_night,
+[data-theme="dark"] .by_day {
+  display: none;
+}
+
+[data-theme="dark"] .by_night {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .by_day {
+    display: none;
+  }
+
+  :root:not([data-theme]) .by_night {
+    display: block;
+  }
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space_4);
+  margin: 0;
+}
+
+.numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.numbers dt,
+.conditions dt {
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.numbers dd {
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 30px);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.conditions {
+  display: grid;
+  margin: 0;
+}
+
+.conditions div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--space_1) var(--space_4);
+  padding: 11px 0;
+}
+
+.conditions div + div {
+  border-top: 1px solid var(--lg-separator);
+}
+
+.conditions dd {
+  margin: 0;
+}
+
+/* ---- setup ---- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space_5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li:first-child {
+  grid-column: 1 / -1;
+}
+
+.steps .pearl_card {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.foot {
+  padding-block: var(--space_8) var(--space_7);
+}
+
+.foot p {
+  max-width: 70ch;
+  font-size: 15px;
+}
+
+/* ---- narrow windows ---- */
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: var(--space_5);
+  }
+
+  .entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding-top: 84px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: var(--space_6);
+  }
+
+  .hero,
+  .jobs,
+  .entries,
+  .lens,
+  .engine,
+  .engine_steps ol,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pearl_card {
+    padding: 20px 18px;
+  }
+
+  .conditions div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .drop_large {
+    left: 4%;
+  }
+
+  .drop_pill {
+    left: 20%;
+  }
+}
+
+/* Four segments must fit in a card on a phone. */
+@media (max-width: 420px) {
+  .lens .lg-segmented {
+    --lg-tab-width: 72px;
+  }
+}

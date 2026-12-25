@@ -1,0 +1,54 @@
+{
+  "name": "pearl-glass",
+  "version": "0.3.0",
+  "description": "A design system for React: the liquid glass components of Glisse on a film of soap water that swirls on the GPU.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pearl.css": "./dist/pearl.css",
+    "./pearl.js": "./dist/pearl.js",
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/pearl.js",
+    "dist/pearl.css",
+    "dist/fonts",
+    "dist/licenses",
+    "dist/types",
+    "tokens.json"
+  ],
+  "repository": "github:andyqioe/pearl",
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -p tsconfig.types.json && node scripts/build.ts && node scripts/site.ts && node scripts/system.ts",
+    "check": "tsc && tsc -p tsconfig.tools.json",
+    "test": "npm run build && node scripts/test.ts",
+    "shots": "npm run build && node scripts/shots.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/node": "22.20.8",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "esbuild": "0.28.2",
+    "glisse": "1.0.2",
+    "playwright-core": "1.63.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "6.0.3"
+  }
+}

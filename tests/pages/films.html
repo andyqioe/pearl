@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Many films</title>
+<link rel="stylesheet" href="../../dist/pearl.css">
+<style>
+  .film { min-height: 400px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../node_modules/react/umd/react.production.min.js"></script>
+<script src="../../node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="../../dist/pearl.js"></script>
+<script>
+  const { Film, Glass } = Pearl;
+  const create = React.createElement;
+  const films = Array.from({ length: 30 }, (_, index) => create(Film, { key: index, flow: 0 }, create(Glass, { className: "pearl_card" }, `Film ${index}`)));
+  ReactDOM.createRoot(document.getElementById("root")).render(films);
+</script>
+</body>
+</html>

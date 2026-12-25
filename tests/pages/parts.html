@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The own parts of Pearl</title>
+<link rel="stylesheet" href="../../dist/pearl.css">
+<style>
+  .corner { position: fixed; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../node_modules/react/umd/react.production.min.js"></script>
+<script src="../../node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="../../dist/pearl.js"></script>
+<script>
+  const { Button, Checkbox, Combobox, Field, Film, Glass, Input, List, RadioGroup, Select, Slider, Stepper, Switch, TextArea, Tip, Toast } = Pearl;
+  const create = React.createElement;
+  const TUBS = [{ value: "north", label: "North room" }, { value: "south", label: "South room" }];
+
+  function Form() {
+    const [note, set_note] = React.useState("");
+    return create(Glass, { className: "pearl_card" },
+      create(Field, { label: "Guest", note: "First name only." }, create(Input, { id: "ignored" })),
+      create(Field, { label: "Water heat", value: "38 °C" }, create(Slider, { defaultValue: 38 })),
+      create(Field, { label: "Jets", inline: true }, create(Switch, {})),
+      create(Field, { label: "Tub" }, create(Select, { items: TUBS })),
+      create(Field, { label: "Oil" }, create(Combobox, { items: TUBS })),
+      create(Field, { label: "Guests" }, create(Stepper, { defaultValue: 2 })),
+      create(Field, { label: "Towels" }, create(Checkbox, {})),
+      create(Field, { label: "Note", note: `${note.length} letters` }, create(TextArea, { value: note, onValueChange: set_note, name: "note", className: "area_glass" })));
+  }
+
+  function Corner({ place }) {
+    return create("div", { className: "corner", style: place },
+      create(Tip, { text: "24 minutes left" }, create(Button, { "aria-label": "Timer" }, "T")));
+  }
+
+  function App({ place, toast }) {
+    const [is_open, set_open] = React.useState(false);
+    const undo = create(Button, { size: "sm", onClick: () => set_open(false) }, "Undo");
+    return create(Film, {},
+      create(Form),
+      create(List, { "aria-label": "Tubs", items: [{ label: "North tub", note: "Empty", trailing: create(Button, { size: "sm" }, "Fill") }, { label: "South tub" }] }),
+      create(Button, { id: "save", onClick: () => set_open(true) }, "Save"),
+      create(Corner, { place }),
+      create(Toast, { open: is_open, onOpenChange: set_open, action: undo, tone: "success", seconds: 1, ...toast }, toast.words));
+  }
+
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  window.show_parts = (place = {}, toast = { words: "Saved." }) => root.render(create(React.StrictMode, null, create(App, { place, toast })));
+  window.show_parts();
+</script>
+</body>
+</html>

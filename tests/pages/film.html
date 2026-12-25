@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One film</title>
+<link rel="stylesheet" href="../../dist/pearl.css">
+<style>
+  .film { min-height: 2400px; }
+  .spot { position: absolute; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../node_modules/react/umd/react.production.min.js"></script>
+<script src="../../node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="../../dist/pearl.js"></script>
+<script>
+  const { Button, Dialog, Film, Glass, Slider } = Pearl;
+  const create = React.createElement;
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+
+  function App(film) {
+    const [is_open, set_open] = React.useState(false);
+    const close = () => set_open(false);
+    return create(Film, film,
+      create(Glass, { className: "pearl_card spot", style: { left: 40, top: 60, width: 300 } },
+        create("h2", { className: "text_heading" }, "Evening bath"),
+        create(Slider, { "aria-label": "Heat", defaultValue: 40 }),
+        create(Button, { onClick: () => set_open(true) }, "Open")),
+      create(Button, { className: "spot", id: "near", variant: "filled", style: { left: 100, top: 420 } }, "Near"),
+      create(Button, { className: "spot", id: "far", variant: "filled", style: { left: 700, top: 2000 } }, "Far"),
+      create(Dialog, { open: is_open, onOpenChange: set_open, title: "Stop?", actions: create(Button, { id: "stop", variant: "filled", onClick: close }, "Stop") }));
+  }
+
+  /** Strict mode starts each effect two times, as a page in development does. */
+  window.show_film = (film) => root.render(create(React.StrictMode, null, create(App, film)));
+  window.remove_film = () => root.render(null);
+  window.show_film({});
+</script>
+</body>
+</html>

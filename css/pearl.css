@@ -1,0 +1,410 @@
+/* The film, the look of the Glisse components on it, and the parts of Pearl. */
+
+/* ---- film ---- */
+
+/* Glisse puts some menus in the body, outside the film. */
+body {
+  margin: 0;
+  color: var(--lg-foreground);
+  font: 400 16px/1.55 var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The film fills the window. No margin of the content can push the canvas away from its top. */
+.film {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* The canvas has a picture of the window only. Its place comes from object-position (see engine.ts).
+   The background shows before the first picture, and without WebGL2. */
+.film_canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--burst_x) min(var(--burst_y), 360px), var(--film_peach), transparent 480px),
+    repeating-linear-gradient(200deg, var(--film_teal) 0, var(--film_mauve) 340px, var(--film_pearl) 700px, var(--film_peach) 860px, var(--film_pearl) 1040px, var(--film_mauve) 1300px, var(--film_teal) 1700px);
+}
+
+/* ---- Glisse on the film ---- */
+
+/* The primary action is gold, and the light of the film is behind it. */
+.lg-button[data-variant="filled"]:not([data-tint], [data-destructive]) {
+  --lg-button-fill: var(--gold);
+  color: var(--on_gold);
+}
+
+/* Glisse mixes the placeholder and the icon of a field into the glass. On the bright film that gives
+   too little contrast, so Pearl gives them a color. Glisse does not read the gain and the saturation
+   again when the theme changes, so they are the same in both themes. */
+:root,
+[data-theme] {
+  --lg-vibrant: var(--lg-placeholder);
+  --lg-vibrant-blend: normal;
+  --lg-vibrant-icon: 1;
+  --lg-field-gain: 1;
+  --lg-field-saturate: 1.8;
+}
+
+/* Words and icons need a lighter teal by night than shapes. */
+.lg-tab-bar.lg-tab-bar[data-icons] {
+  --lg-tab-selected: var(--teal_ink);
+}
+
+.lg-sidebar {
+  --lg-sidebar-icon: var(--teal_ink);
+}
+
+/* The red of a button is a ground for white words. Words on glass need another red. */
+.lg-menu-item.lg-menu-item[data-destructive] {
+  color: var(--tone_danger);
+}
+
+/* This line has no glass behind it, and soft ink is not legible on the bare film. */
+.lg-toolbar .lg-toolbar-subtitle {
+  color: inherit;
+}
+
+/* Where scrollbars always show, a thumb on the glass and no track. Glisse has this only for its sidebar. */
+.lg-scroll > :first-child,
+.lg-scroller,
+.lg-combobox-list,
+.lg-dialog-card,
+.pearl_area textarea,
+.film pre {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}
+
+/* ---- layout ---- */
+
+/* A piece of Glass for content. The frost keeps small lines of the film away from its text. */
+.pearl_card,
+.pearl_list {
+  --lg-blur: 6px;
+}
+
+.pearl_card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space_4);
+  align-content: start;
+  padding: var(--space_5);
+  border-radius: var(--radius_card);
+}
+
+.pearl_card > :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+/* These controls have the width of their content. */
+:is(.pearl_card, .pearl_field) > :is(.lg-stepper, .lg-segmented, .lg-tab-bar) {
+  justify-self: start;
+}
+
+/* These controls have the width of their place. */
+:is(.pearl_card, .pearl_field) > :is(.lg-input, .lg-select, .lg-combobox, .lg-slider, .lg-progress) {
+  max-width: none;
+}
+
+/* Controls or chips in one line. */
+.pearl_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space_3);
+}
+
+/* A soft veil behind words on the bare film. Glass does not need it. */
+.pearl_veil {
+  position: relative;
+}
+
+.pearl_veil::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px max(-32px, -4vw);
+  border-radius: 40px;
+  background: var(--word_veil);
+  filter: blur(24px);
+}
+
+/* ---- words and icons of the parts ---- */
+
+.pearl_name {
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.pearl_note {
+  margin: 0;
+  color: var(--lg-muted);
+  font-size: 13.5px;
+  font-weight: 440;
+  line-height: 1.45;
+}
+
+.pearl_words {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+:is(.pearl_chip, .pearl_list li, .pearl_toast) > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+[data-tone="info"] > svg { color: var(--tone_info); }
+[data-tone="success"] > svg { color: var(--tone_success); }
+[data-tone="warning"] > svg { color: var(--tone_warning); }
+[data-tone="danger"] > svg { color: var(--tone_danger); }
+
+/* ---- chip ---- */
+
+.pearl_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  font-weight: 520;
+  white-space: nowrap;
+}
+
+.pearl_chip:has(> svg) {
+  padding-left: 8px;
+}
+
+/* ---- field ---- */
+
+.pearl_field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space_2) var(--space_3);
+}
+
+.pearl_field > :not(.pearl_name, .pearl_value) {
+  grid-column: 1 / -1;
+}
+
+.pearl_field[data-inline] {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pearl_field[data-inline] > .pearl_name {
+  flex: 1;
+}
+
+.pearl_field[data-inline] > .pearl_note {
+  flex-basis: 100%;
+}
+
+.pearl_value {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- text area ---- */
+
+/* The same glass as .lg-input in Glisse. */
+.pearl_area {
+  --lg-glass: var(--lg-field-glass);
+  --lg-saturate: var(--lg-field-saturate);
+  --lg-rim-shine: var(--lg-field-shine);
+  --lg-rim-lit: along;
+  display: grid;
+  border-radius: var(--radius_area);
+}
+
+.pearl_area textarea {
+  padding: 9px 14px;
+  border: 0;
+  outline: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.pearl_area textarea::placeholder {
+  color: var(--lg-placeholder);
+  opacity: 1;
+}
+
+.pearl_area:has(:focus-visible) {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+
+/* A phone makes the page larger when the text of a field is smaller than 16px. */
+@media (pointer: coarse) {
+  .pearl_area textarea {
+    font-size: 16px;
+  }
+}
+
+/* ---- list ---- */
+
+.pearl_list {
+  padding: var(--space_2) var(--space_5);
+  border-radius: var(--radius_card);
+}
+
+.pearl_list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pearl_list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space_3);
+  min-height: 60px;
+  padding: var(--space_2) 0;
+  box-sizing: border-box;
+}
+
+.pearl_list li + li {
+  border-top: 1px solid var(--lg-separator);
+}
+
+/* ---- tip ---- */
+
+.pearl_tip_host {
+  position: relative;
+  display: inline-flex;
+}
+
+.pearl_tip {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: calc(-50% + var(--shift, 0px)) 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: var(--radius_tip);
+  font-size: 13px;
+  font-weight: 480;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.pearl_tip[data-below] {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+
+/* ---- toast ---- */
+
+.pearl_toast_place {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--space_4);
+  pointer-events: none;
+}
+
+.pearl_toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 440px;
+  min-height: 48px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 480;
+  line-height: 1.4;
+  pointer-events: auto;
+  animation: pearl_rise 420ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.pearl_toast:has(> button) {
+  padding-right: 8px;
+}
+
+.pearl_toast[data-leaving] {
+  animation: pearl_fall 200ms ease-in forwards;
+}
+
+/* The toast starts inside the window. Glisse gives the lens only to glass that stands on the film from its first moment. */
+@keyframes pearl_rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.92); }
+}
+
+@keyframes pearl_fall {
+  to { opacity: 0; transform: translateY(12px) scale(0.96); }
+}
+
+/* ---- settings of the person ---- */
+
+/* Glisse does this for its own components. */
+@media (prefers-reduced-motion: reduce) {
+  .pearl_toast,
+  .pearl_toast[data-leaving] {
+    animation-duration: 1ms;
+  }
+}
+
+/* Glisse makes its glass solid then, and puts the color of the glass on top. A colored button keeps its own color. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .lg-button:is([data-variant="filled"], [data-destructive]) {
+    background-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root:root,
+  [data-theme][data-theme] {
+    --film_contrast: 10;
+    --film_glare: 0;
+    --lg-muted: var(--lg-foreground);
+    --lg-placeholder: var(--lg-foreground);
+    --lg-destructive: #8f1422;
+  }
+
+  .film_canvas {
+    background: var(--film_veil);
+  }
+}
+
+@media (forced-colors: active) {
+  .film_canvas {
+    display: none;
+  }
+
+  :is(.pearl_chip, .pearl_list, .pearl_area, .pearl_tip, .pearl_toast) {
+    border: 1px solid;
+  }
+}
