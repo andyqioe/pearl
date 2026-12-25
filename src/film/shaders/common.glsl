@@ -4,6 +4,7 @@ const float MAX_PATH_NM = 2000.0;
 uniform vec3 u_gold;
 uniform vec3 u_ember;
 
+/* The three hash functions are from "Hash without Sine" by David Hoskins, MIT license: https://www.shadertoy.com/view/4djSRW */
 float hash_cell(vec2 cell) {
   vec3 seed = fract(vec3(cell.xyx) * 0.1031);
   seed += dot(seed, seed.yzx + 33.33);
@@ -84,7 +85,7 @@ vec3 guard_luma(vec3 color, vec3 veil, float limit, float is_night) {
   return mix(color, veil, clamp(gap / max(room, 1e-4), 0.0, 1.0));
 }
 
-/* Linear light to screen color, with a soft shoulder and a small dither. */
+/* Linear light to screen color, with a soft shoulder and a small dither: interleaved gradient noise (Jorge Jimenez, SIGGRAPH 2014). */
 vec3 encode_screen(vec3 color, vec2 pixel) {
   vec3 soft = color / (1.0 + max(color - 0.85, 0.0) * 0.9);
   vec3 low = soft * 12.92;

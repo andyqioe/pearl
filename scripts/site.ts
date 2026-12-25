@@ -13,7 +13,7 @@ const _COPIES: Readonly<Record<string, string>> = {
   "pearl/pearl.js": "dist/pearl.js",
   "pearl/pearl.css": "dist/pearl.css",
   "pearl/fonts": "fonts",
-  "pearl/licenses": "licenses",
+  "pearl/licenses": "dist/licenses",
   "pearl/react.js": "node_modules/react/umd/react.production.min.js",
   "pearl/react-dom.js": "node_modules/react-dom/umd/react-dom.production.min.js",
 };

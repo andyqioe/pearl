@@ -225,9 +225,13 @@ The tests check these things:
 
 ## Licenses
 
-- Pearl itself has no license yet. All rights stay with its owner.
+Pearl has the [MIT license](LICENSE), Copyright (c) 2026 andyqioe.
+
+It contains work of other people, with these licenses:
+
 - Glisse: MIT, Copyright (c) 2026 Kelvin Zhang. It is in the package.
+- [Hash without Sine](https://www.shadertoy.com/view/4djSRW): MIT, Copyright (c) 2014 David Hoskins. The film makes its noise with these functions.
 - React and Phosphor Icons: MIT. They are in the showcase.
 - Ysabeau and Commissioner: SIL Open Font License.
 
-All texts are in [`licenses/`](licenses).
+Their texts are in [`licenses/`](licenses).
