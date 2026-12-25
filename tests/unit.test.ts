@@ -167,3 +167,13 @@ test("no text of the package has a dash of the wrong kind", () => {
   const files = globSync("{src,site,guide,system,css,tests,scripts}/**/*.{ts,tsx,css,md,html,glsl}").concat("tokens.json");
   assert.deepEqual(files.filter((file) => /[\u2013\u2014]/.test(readFileSync(file, "utf8"))), []);
 });
+
+test("the README shows each solid color with its values, and each of its pictures is there", () => {
+  const readme = readFileSync("README.md", "utf8");
+  const rows = readme.split("\n").filter((line) => line.startsWith("|"));
+  const names = _tokens.color.tokens.map(({ name }) => name).filter((name) => ["light", "dark"].every((theme) => _read_color(name, theme).startsWith("#")));
+  const has_row = (name: string) => rows.some((row) => [name, _read_color(name, "light"), _read_color(name, "dark")].every((word) => row.includes(`\`${word}\``)));
+  const pictures = [...readme.matchAll(/docs\/[\w/]+\.\w+/g)].map(([file]) => file);
+  assert.deepEqual(names.filter((name) => !has_row(name)), []);
+  assert.deepEqual(pictures.filter((file) => !existsSync(file)), []);
+});

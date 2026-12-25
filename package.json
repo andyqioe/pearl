@@ -33,7 +33,7 @@
     "build": "tsc -p tsconfig.types.json && node scripts/build.ts && node scripts/site.ts && node scripts/system.ts",
     "check": "tsc && tsc -p tsconfig.tools.json",
     "test": "npm run build && node scripts/test.ts",
-    "shots": "npm run build && node scripts/shots.ts"
+    "shots": "npm run build && node scripts/shots.ts && node scripts/swatches.ts"
   },
   "peerDependencies": {
     "react": ">=18",
