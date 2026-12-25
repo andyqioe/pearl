@@ -13,7 +13,7 @@ import { open_page, run_frames, start_browser, stop_browser, wait_drawn, type Pa
 const _OUT = "docs";
 const _SITE = "dist/site/index.html";
 const _WIDE: PageOptions = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 };
-const _PHONE: PageOptions = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
+const _PHONE: PageOptions = { viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
 const _THEMES = [{ name: "day", scheme: "light" }, { name: "night", scheme: "dark" }] as const;
 
 const [_picked_name = ""] = process.argv.slice(2);
